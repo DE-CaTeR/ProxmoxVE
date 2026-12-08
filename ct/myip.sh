@@ -41,6 +41,12 @@ function update_script() {
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "myip" "jason5ng32/MyIP" "tarball"
     mv /opt/.env /opt/myip
 
+    msg_info "Rebuilding MyIP"
+    cd /opt/myip
+    $STD npm install
+    $STD npm run build
+    msg_ok "Rebuilt MyIP"
+
     msg_info "Starting Services"
     systemctl start myip
     msg_ok "Started Services"
